@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "5a3e05e0-055f-47ec-a6ff-1dfda67bdbdc",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-5a3e05e0-055f-47ec-a6ff-1dfda67bdbdc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "{{base_url}}/identity/v1/oauth2/token",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{auth_password_0a8c}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "BryantRi-TestingP-SBX-c76aabe26-d582bd25",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "type": "text",
+              "uuid": "8ad1521e-77db-4e37-9921-7ca12a6a875f",
+              "value": "client_credentials"
+            },
+            {
+              "key": "scope",
+              "type": "text",
+              "uuid": "312b87a2-bf1a-4a0f-a080-115e0cf35e24",
+              "value": "https://api.ebay.com/oauth/api_scope"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/identity/v1/oauth2/token",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "identity",
+            "v1",
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "{{base_url}}/buy/browse/v1/item_summary/search",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#p^1#r^0#f^0#I^3#t^H4sIAAAAAAAA/+VYbWwURRju9cu2iA1YbEVjzpUo0Oze7t7d3t3au3Bt+TilH/SOhlZNnd2dLcvtx7Ezd+1BYmpJGgkx0QASw0f6QyQxIQQTJNFIVEKEEBJCYogYiBoTUBQSIxADqLPXo1wrAaRnbOL9uczMO+88z/O+78zssEOV1QtHlo1cm+l6qHR0iB0qdbm4GWx1ZUXjI2WlcytK2AID1+jQvKHy4bILTQgYekrsgihlmQi6Bw3dRGKuM0ylbVO0ANKQaAIDIhHLYjzatlzkGVZM2Ra2ZEun3LHWMKWyMqvwfikosZwiBXnSa97ymbDClCzLnCQoihDggOplfWQcoTSMmQgDE4cpnuUFmuNpTkhwPtEfEn0cwwb4XsrdDW2kWSYxYVgqkoMr5ubaBVjvDhUgBG1MnFCRWHRJvCMaa13cnmjyFPiK5HWIY4DTaGKrxVKguxvoaXj3ZVDOWoynZRkiRHkiYytMdCpGb4F5APg5qWXAQd7r5yAbgALwqkWRcollGwDfHYfToym0mjMVoYk1nL2XokQNaQ2Ucb7VTlzEWt3O34o00DVVg3aYWtwc7Yl2dlKRZjtLKHRpdAIirJn9nXS8eRUtBwQAJEhYKf4gL5E0yy805i0v86SVWixT0RzRkLvdws2QoIaTtfEVaEOMOswOO6piB1GhnXBLQ0HodYI6FsU0Xm06cYUGEcKda947AuOzMbY1KY3huIfJAzmJwhRIpTSFmjyYy8V8+gyiMLUa45To8QwMDDADXsay+z08y3KeVW3L4/JqaACK2Dq1Pmav3XsCreWoyJDMRJqIsymCZZDkKgFg9lMRv9cfYgN53SfCikzu/VtHAWfPxIooVoUE/YEQG1IknzcgyYLkL0aFRPJJ6nFwQAlkaQPYSYhTOpAhLZM8SxvQ1hTR61d5b1CFtCKEVNoXUlVa8itkPRVCFkJJkkPB/1Oh3G+qx6FsQ1yUXC9anif93FJgrJOkgK5nPD22FBPA2hW9mtzzYjSbzcBMT3vSblHjayQ5fL/VcEfyLbpGlEmQ9YshgFPrxRNhmYUwVKZELy5bKdhp6ZqcnV4B9tpKJ7BxtjmdJe041HXyNyWq0VQqVpwdu2gk/+Fm8WC8i3dS/Uen1B1ZISdxpxcrZz4iDkBKY8g55NR6lpEtw2MBcglxuvtyqKfEWyP312nFmhB02GYZTRm7eDI5ugzKyIwNkZW2yZ2b6XDuYQkrCU1yqmHb0nVod3NTrmfDSGMg6XC6FXYRElwD0+zI5QKhgM/r5YJTC5ucO1D7ptuWNLWtuHzYNe8++XdBoBvTizsCpiJZg//CV4Nn4htGpCT344Zdx9hh15FSl4ttYWmukV1QWbayvOxhCmkYMnk4jAZUBmn9JvlEtyGThNkU0OzS2fX2z9EtTyxJH/iCxntXbUuU1BS8pIy+wjaMv6VUl3EzCh5W2Cdvj1RwtfUzeYHjOYHz+UM+rpd95vZoOfdYeZ2nbtfBzW+UW3zH0FtzBr5WOy6vbGFnjhu5XBUlJOwloX0bDtYvbLjUuHGznbm6bnY8ufuj31zvnqy7+mPz9sSsw/tL9x/D2+NVI2k6FGm89OZJ6lv8Kb9w0ciuxKKmlX/6AhvUaty29lHvtrXvZ743zrx29NA196ZkKvbS4yPnT78gnOksbzt3sbvq6WcHPn76RPvcmj4pefF6/5FZ/PpPajNdc3afaqOuNe59zzjdeeXcO7+eYDPzrzT5t9X8criqIfiVb+jV2ce3Shc4Ojs61/XHevb6wfMbjx4/tnPWy/Nv7jkx+MHVfYf23FhaseOpyr6aG2sC3NubFit7F9TurPih/sB3Zxtqv+z78PLSm6/TkQU/gW+qTj13tv2zra3Pb1HqYid/72mo+XzHWEj/Akx7oC7jEgAA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-EBAY-C-MARKETPLACE-ID",
+            "value": "EBAY_US",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&limit=200",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy",
+            "browse",
+            "v1",
+            "item_summary",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "laptop"
+            },
+            {
+              "key": "limit",
+              "value": "200"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_password_0a8c",
+      "secret": true
+    }
+  ]
+}
