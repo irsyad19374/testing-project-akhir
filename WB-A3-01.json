@@ -1,0 +1,140 @@
+{
+  "info": {
+    "_postman_id": "d0672b21-b96d-4343-a0f2-06e3144a2b8a",
+    "name": "zidan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-d0672b21-b96d-4343-a0f2-06e3144a2b8a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Get Default Category Tree ID (EBAY_US)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "Get Default Category Tree ID (EBAY_US)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-EBAY-C-MARKETPLACE-ID",
+                "value": "EBAY_US"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/commerce/taxonomy/v1/get_default_category_tree_id?marketplace_id=EBAY_US",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "commerce",
+                "taxonomy",
+                "v1",
+                "get_default_category_tree_id"
+              ],
+              "query": [
+                {
+                  "key": "marketplace_id",
+                  "value": "EBAY_US"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6w%7Dhjzdvn%60jhs.vgiggi%7F9%3Fr%7Fmh%7Ffslehmq%2Btbkbel%7D%2B2g2204%3Cbde%28rbpv1%3E.f%7E%3Ei7-1a2a18cc616-0x2350"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "50"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "114"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "cc29bed56133daa125806a5eca34d21e7"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 06:18:07 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:18:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=059B57EA0C45C6B26799229210094371~YAAQCt7aF2rfa6GiAQAAU8aMoQLJ4afsk8Hr7bkQEmrGBxx1ybbM4hvoO/ks7q7WcqO9Z5y2fuuQvIGxTKW3omZ9iny5vZRIWQgQMTASzEozflBSEJoox92L02mXU5U8tPxHRQSFE83r9WhRBE3sVgoAJtCa8IuijtMKz4FtJSHgo2aA6NdZzfgW6lX1SM7UPsuw5TN8Mmsu14q7Ir4ZmUE1rkADUnlLetX55S+Bc9/vdOD55TplucrBWMwQ9D4wi5he8Cwtng==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 07:58:30 GMT; Max-Age=6023; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"categoryTreeId\": \"0\",\n  \"categoryTreeVersion\": \"134\"\n}"
+        }
+      ]
+    }
+  ]
+}

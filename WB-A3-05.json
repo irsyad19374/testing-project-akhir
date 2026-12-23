@@ -1,0 +1,137 @@
+{
+  "info": {
+    "_postman_id": "4a405814-7d07-4b3a-8203-e73fa42b7a73",
+    "name": "Zidan Copy 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-4a405814-7d07-4b3a-8203-e73fa42b7a73?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "5. Invalid Category ID for Subtree",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "5. Invalid Category ID for Subtree",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "commerce",
+                "taxonomy",
+                "v1",
+                "category_tree",
+                "0",
+                "get_category_subtree"
+              ],
+              "query": [
+                {
+                  "key": "category_id",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6w%7Dhjzdvn%60jhs.vgiggi%7F9%3Fr%7Fmh%7Ffslehmq%2Btbkbel%7D%2B2g2204%3Cbde%28rbpv1%3E.kwa7%7D-1a2a1a1d1dc-0x235f"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "253"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "101"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "cce041382148eb02d4d95f19f52e9ae91"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 06:41:06 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:41:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=059B57EA0C45C6B26799229210094371~YAAQyGvcFyUrK4OiAQAAE9KhoQIErwVy+JR3vLA97jBlshiUBcU8XnO6mPhHpVSz02c1GmxIoFtzOTTm8YTTwc2jwCqhsEQPps6Nkc2a1D8kgSuUTlVvxZUoAk3M8I6l8f+g92Gdbwc96a/wS7Ks4lsmG/i3q3rxLHJR0ZTNPd29dPhjdiA3NS5vKK40cwVxA64U4WyjHoa8wNg17/Vx+ryKiAjYr3nYhfJoBZIRxJ4XSkKTXSAICM4le4uj+O6QRL+JA2DO5g==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 07:58:30 GMT; Max-Age=4644; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"errors\": [\n    {\n      \"errorId\": 62005,\n      \"domain\": \"API_TAXONOMY\",\n      \"category\": \"REQUEST\",\n      \"message\": \"The specified category ID does not belong to specified category tree.\",\n      \"parameters\": [\n        {\n          \"name\": \"category_id\",\n          \"value\": \"abc\"\n        },\n        {\n          \"name\": \"queryParam\",\n          \"value\": \"category_id\"\n        }\n      ]\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

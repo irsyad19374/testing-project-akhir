@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "dd66101f-f13d-4e30-ab73-26aa6fa1156e",
+    "name": "Zidan",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-dd66101f-f13d-4e30-ab73-26aa6fa1156e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "2. Get Category Suggestions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": [
+        {
+          "name": "2. Get Category Suggestions",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/commerce/taxonomy/v1/category_tree/0/get_category_suggestions?q=laptop",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "commerce",
+                "taxonomy",
+                "v1",
+                "category_tree",
+                "0",
+                "get_category_suggestions"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "laptop"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6w%7Dhjzdvn%60jhs.vgiggi%7F9%3Fr%7Fmh%7Ffslehmq%2Btbkbel%7D%2B2g2204%3Cbde%28rbpv1%3E.kwa7%7D-1a2a194b560-0x2363"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Vary",
+              "value": "accept-encoding"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "261"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "ca256d2d3055472fc68fc00102a49dd43"
+            },
+            {
+              "key": "Content-Length",
+              "value": "717"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 06:26:47 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:26:47 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=059B57EA0C45C6B26799229210094371~YAAQyGvcF/ZyKYOiAQAASraUoQLN3xgS0q8ccW7flll7V2TswNhXDYWzu9JhTAW7qKRBhTpDpBgOPaBOwpQNNqm8r9nV6xdb6J6SyQ4OG19WtJAkzAFro2ZmhfIBkrIRrrBMLPb8BUx5NrGAHfq2+87Zy2kFK8P3jMK0K8vaoaeTWm6lEWXz9d/Y52ZAJ2Oa1wemoQv7BDd6lyAbiz6oX8TWaIPkbpHmpiUdblh9Ra77JeOCE7jxKIyzuwin/9jI4wyh3KrRVg==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 07:58:30 GMT; Max-Age=5503; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"categorySuggestions\": [\n    {\n      \"category\": {\n        \"categoryId\": \"177\",\n        \"categoryName\": \"PC Laptops & Netbooks\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=175672\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"11834\",\n        \"categoryName\": \"Other Office Filing & Binding\"\n      },\n      \"categoryTreeNodeLevel\": 5,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"25344\",\n          \"categoryName\": \"Filing, Storage & Binding\",\n          \"categoryTreeNodeLevel\": 4,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=25344\"\n        },\n        {\n          \"categoryId\": \"58271\",\n          \"categoryName\": \"Office Supplies\",\n          \"categoryTreeNodeLevel\": 3,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58271\"\n        },\n        {\n          \"categoryId\": \"25298\",\n          \"categoryName\": \"Office\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=25298\"\n        },\n        {\n          \"categoryId\": \"12576\",\n          \"categoryName\": \"Business & Industrial\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=12576\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"111422\",\n        \"categoryName\": \"Apple Laptops\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=175672\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"259701\",\n        \"categoryName\": \"Mixed Lots\"\n      },\n      \"categoryTreeNodeLevel\": 2,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"293\",\n          \"categoryName\": \"Consumer Electronics\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=293\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"179\",\n        \"categoryName\": \"PC Desktops & All-In-Ones\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"171957\",\n          \"categoryName\": \"Desktops & All-In-Ones\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=171957\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"111418\",\n        \"categoryName\": \"Apple Desktops & All-In-Ones\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"171957\",\n          \"categoryName\": \"Desktops & All-In-Ones\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=171957\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"168061\",\n        \"categoryName\": \"Other Laptop Replacement Parts\"\n      },\n      \"categoryTreeNodeLevel\": 4,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"182089\",\n          \"categoryName\": \"Laptop Replacement Parts\",\n          \"categoryTreeNodeLevel\": 3,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=182089\"\n        },\n        {\n          \"categoryId\": \"175673\",\n          \"categoryName\": \"Computer Components & Parts\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=175673\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"31569\",\n        \"categoryName\": \"Laptop Screens & LCD Panels\"\n      },\n      \"categoryTreeNodeLevel\": 4,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"182089\",\n          \"categoryName\": \"Laptop Replacement Parts\",\n          \"categoryTreeNodeLevel\": 3,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=182089\"\n        },\n        {\n          \"categoryId\": \"175673\",\n          \"categoryName\": \"Computer Components & Parts\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=175673\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"162075\",\n        \"categoryName\": \"Vintage Computers & Mainframes\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"11189\",\n          \"categoryName\": \"Vintage Computing\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=11189\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    },\n    {\n      \"category\": {\n        \"categoryId\": \"31510\",\n        \"categoryName\": \"Laptop Power Adapters/Chargers\"\n      },\n      \"categoryTreeNodeLevel\": 3,\n      \"categoryTreeNodeAncestors\": [\n        {\n          \"categoryId\": \"31530\",\n          \"categoryName\": \"Laptop & Desktop Accessories\",\n          \"categoryTreeNodeLevel\": 2,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=31530\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\",\n          \"categoryTreeNodeLevel\": 1,\n          \"categorySubtreeNodeHref\": \"https://api.sandbox.ebay.com/commerce/taxonomy/v1/category_tree/0/get_category_subtree?category_id=58058\"\n        }\n      ]\n    }\n  ],\n  \"categoryTreeId\": \"0\",\n  \"categoryTreeVersion\": \"134\"\n}"
+        }
+      ]
+    }
+  ]
+}
