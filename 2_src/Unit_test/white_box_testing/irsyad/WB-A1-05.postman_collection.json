@@ -1,0 +1,179 @@
+{
+  "info": {
+    "_postman_id": "1bf76166-4d5b-4cca-a88f-ab6bfaf39384",
+    "name": "WB-A1-05",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60706902",
+    "_collection_link": "https://go.postman.co/collection/60706902-1bf76166-4d5b-4cca-a88f-ab6bfaf39384?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A1-05",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response uses JSON format\", function () {",
+              "    pm.expect(function () {",
+              "        pm.response.json();",
+              "    }).to.not.throw();",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#p^3#r^0#f^0#I^3#t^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",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/sell/account/v1/rate_table?country_code=US",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sell",
+            "account",
+            "v1",
+            "rate_table"
+          ],
+          "query": [
+            {
+              "key": "country_code",
+              "value": "US"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "WB-A1-05",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sell/account/v1/rate_table?country_code=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sell",
+                "account",
+                "v1",
+                "rate_table"
+              ],
+              "query": [
+                {
+                  "key": "country_code",
+                  "value": "US"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6pitf%60quq%60fiiw%28ufmadh%7B%3F%3Ctowgdwvpd%60jhs.vgiggi%7F.3%3E%3E7c3c50%3F*w%60ut4%3C%2B2pap%7D-1a2a04297ca-0x2360"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "17"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "103"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "cb1704352a1e7f8c15ee2d075cfd74f36"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 00:17:28 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 00:17:28 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=7365CB1380595F584D476D661C70D538~YAAQJsgwF5+Yao6iAQAAMZhCoAIBwzB1+UmSfp2TXZxZrGMBeNV1qsXBSz47b/5nCgUdOzhR6oPDNce2cDxTH6jtmD2gIcUSXeOSbLgOxT6+X+Q1LnEBb3K+Z4aphzXxRh645ZT6wGPEltJrl3GfCuT4qHUKLUNa3m0RpLeL/Ah+4wW39HuLiHhpObhpX9hxvgd/PDrRLhAR5PQhI1awHGaywO8Vz5MzPBv8JE5a85btiA/ufTw8skKz76xp70CgctH2RGLP~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 01:54:16 GMT; Max-Age=5808; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"rateTables\": []\n}"
+        }
+      ]
+    }
+  ]
+}

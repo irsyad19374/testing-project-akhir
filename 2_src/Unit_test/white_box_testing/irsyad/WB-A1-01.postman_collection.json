@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "fba350e9-ff7b-49f1-aa69-d1c8c308dde3",
+    "name": "WB-A1-01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60706902",
+    "_collection_link": "https://go.postman.co/collection/60706902-fba350e9-ff7b-49f1-aa69-d1c8c308dde3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A1-01",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request without token is rejected\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403]);",
+              "});",
+              "",
+              "pm.test(\"OAuth error is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.errors).to.exist;",
+              "    pm.expect(data.errors.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sell",
+            "account",
+            "v1",
+            "fulfillment_policy",
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "WB-A1-01",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sell",
+                "account",
+                "v1",
+                "fulfillment_policy",
+                ""
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6pitf%60quq%60fiiw%28ufmadh%7B%3F%3Ctowgdwvpd%60jhs.vgiggi%7F.3%3E%3E7c3c50%3F*w%60ut4%3C%2B2pap%7D-1a29fc303e4-0x234e"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "240"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "65"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "cd83a0211cdbcc96af8f97d07b8508b6a"
+            },
+            {
+              "key": "Expires",
+              "value": "Tue, 22 Dec 2026 21:58:07 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 21:58:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=CD90A0CD12C94E75911BD678AB659212~YAAQBocsF/yJJoGiAQAAkgTDnwLWdGn0AarLHPjEUkDzlx8Fb+rVn9h9iaTFy3vLMevugoAWiwjdkTSM+gEABo7qkpnRD9LUm0daE6VeeeFd+nYM62SjbpNNv21oFTNUYUUKppDgUkHdVdfZB/v1/f5lAsZuj0iRnI7lpqeq07YqKOW39k6IeAhEXc++teI9FZw+YA7Mr99p/z+TLO8KVP1AT5ZS3N85V4ptCiUAJ8GZYnL+aK+UMZGk3RTuzwol5zfVutF2~1; Domain=.sandbox.ebay.com; Path=/; Expires=Tue, 22 Dec 2026 23:44:03 GMT; Max-Age=6356; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"errors\": [\n    {\n      \"errorId\": 1002,\n      \"domain\": \"OAuth\",\n      \"category\": \"REQUEST\",\n      \"message\": \"Missing access token\",\n      \"longMessage\": \"Access token is missing in the Authorization HTTP request header.\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

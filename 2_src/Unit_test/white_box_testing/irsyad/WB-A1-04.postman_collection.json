@@ -1,0 +1,199 @@
+{
+  "info": {
+    "_postman_id": "8702336b-d268-43ce-a1bd-0ff91fb30c92",
+    "name": "WB-A1-04",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60706902",
+    "_collection_link": "https://go.postman.co/collection/60706902-8702336b-d268-43ce-a1bd-0ff91fb30c92?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A1-04",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Policy created successfully\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains fulfillmentPolicyId\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data.fulfillmentPolicyId).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#p^3#r^0#f^0#I^3#t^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",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"categoryTypes\": [\r\n    {\r\n      \"name\": \"ALL_EXCLUDING_MOTORS_VEHICLES\"\r\n    }\r\n  ],\r\n  \"marketplaceId\": \"EBAY_US\",\r\n  \"name\": \"Irsyad Test Fulfillment Policy\",\r\n  \"handlingTime\": {\r\n    \"unit\": \"DAY\",\r\n    \"value\": 1\r\n  },\r\n  \"shippingOptions\": [\r\n    {\r\n      \"costType\": \"FLAT_RATE\",\r\n      \"optionType\": \"DOMESTIC\",\r\n      \"shippingServices\": [\r\n        {\r\n          \"buyerResponsibleForShipping\": false,\r\n          \"freeShipping\": true,\r\n          \"shippingCarrierCode\": \"USPS\",\r\n          \"shippingServiceCode\": \"USPSPriorityFlatRateBox\"\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sell",
+            "account",
+            "v1",
+            "fulfillment_policy"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "WB-A1-04",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"categoryTypes\": [\r\n    {\r\n      \"name\": \"ALL_EXCLUDING_MOTORS_VEHICLES\"\r\n    }\r\n  ],\r\n  \"marketplaceId\": \"EBAY_US\",\r\n  \"name\": \"Irsyad Test Fulfillment Policy\",\r\n  \"handlingTime\": {\r\n    \"unit\": \"DAY\",\r\n    \"value\": 1\r\n  },\r\n  \"shippingOptions\": [\r\n    {\r\n      \"costType\": \"FLAT_RATE\",\r\n      \"optionType\": \"DOMESTIC\",\r\n      \"shippingServices\": [\r\n        {\r\n          \"buyerResponsibleForShipping\": false,\r\n          \"freeShipping\": true,\r\n          \"shippingCarrierCode\": \"USPS\",\r\n          \"shippingServiceCode\": \"USPSPriorityFlatRateBox\"\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sell",
+                "account",
+                "v1",
+                "fulfillment_policy"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6pitf%60quq%60fiiw%28ufmadh%7B%3F%3Ctowgdwvpd%60jhs.vgiggi%7F.3%3E%3E7c3c50%3F*w%60ut4%3C%2Bmtnms-1a2a04d1b3b-0x233e"
+            },
+            {
+              "key": "traceid",
+              "value": "2f3ffa91baf1bd02ffe721394ba9c838"
+            },
+            {
+              "key": "Location",
+              "value": "http://api.sandbox.ebay.com/sell/6285021000"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "816"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "3876"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "c0288047c403a752d14656acbd81e0bfd"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 00:29:01 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 00:29:01 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=7365CB1380595F584D476D661C70D538~YAAQ2cgwFwOVX4KiAQAAaCpNoAIYrZN/LXyqhqJm3mxc+lBipqSw9P6zQHd2yc0ER2Bl4b+y/zxtNoKouc/a5Et0F3PM50wrOVNXoD+rtgzbwK+Man6VgVn1TULXngQcz7FyoqdMlhgu9BT4/euov6zmkUK1xfIXb6JHGtV+HSLD4u6pb8wZMjXbHSr04zEZSCrUBMhvNuJ39uPw19GTfmwAQiCtmyMEQr0R62L5SrdyAFCNExiS5mwAG/5Gbfm8N2A9oBbe~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 01:54:16 GMT; Max-Age=5115; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Irsyad Test Fulfillment Policy\",\n  \"marketplaceId\": \"EBAY_US\",\n  \"categoryTypes\": [\n    {\n      \"name\": \"ALL_EXCLUDING_MOTORS_VEHICLES\",\n      \"default\": true\n    }\n  ],\n  \"handlingTime\": {\n    \"value\": 1,\n    \"unit\": \"DAY\"\n  },\n  \"shippingOptions\": [\n    {\n      \"optionType\": \"DOMESTIC\",\n      \"costType\": \"FLAT_RATE\",\n      \"shippingServices\": [\n        {\n          \"sortOrder\": 1,\n          \"shippingCarrierCode\": \"USPS\",\n          \"shippingServiceCode\": \"USPSPriorityFlatRateBox\",\n          \"shippingCost\": {\n            \"value\": \"0.0\",\n            \"currency\": \"USD\"\n          },\n          \"additionalShippingCost\": {\n            \"value\": \"0.0\",\n            \"currency\": \"USD\"\n          },\n          \"freeShipping\": true,\n          \"buyerResponsibleForShipping\": false,\n          \"buyerResponsibleForPickup\": false\n        }\n      ],\n      \"insuranceOffered\": false,\n      \"insuranceFee\": {\n        \"value\": \"0.0\",\n        \"currency\": \"USD\"\n      },\n      \"shippingDiscountProfileId\": \"0\",\n      \"shippingPromotionOffered\": false\n    }\n  ],\n  \"globalShipping\": false,\n  \"pickupDropOff\": false,\n  \"freightShipping\": false,\n  \"fulfillmentPolicyId\": \"6285021000\",\n  \"warnings\": []\n}"
+        }
+      ]
+    }
+  ]
+}

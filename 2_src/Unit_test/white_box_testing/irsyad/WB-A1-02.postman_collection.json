@@ -1,0 +1,193 @@
+{
+  "info": {
+    "_postman_id": "cacf6c49-a4ce-45ca-9c7c-73c60f573509",
+    "name": "WB-A1-02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60706902",
+    "_collection_link": "https://go.postman.co/collection/60706902-cacf6c49-a4ce-45ca-9c7c-73c60f573509?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A1-02",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(\"HTTP Status:\", pm.response.code);",
+              "console.log(\"Content-Type:\", pm.response.headers.get(\"Content-Type\"));",
+              "console.log(\"Response Body:\", pm.response.text());",
+              "",
+              "pm.test(\"Response status is successful\", function () {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "pm.test(\"Response uses JSON format\", function () {",
+              "    pm.expect(",
+              "        pm.response.headers.get(\"Content-Type\") || \"\"",
+              "    ).to.include(\"application/json\");",
+              "",
+              "    pm.response.json();",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#p^3#f^0#r^0#I^3#t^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",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy/6285021000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sell",
+            "account",
+            "v1",
+            "fulfillment_policy",
+            "6285021000"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "WB-A1-02",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sell/account/v1/fulfillment_policy/6285021000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sell",
+                "account",
+                "v1",
+                "fulfillment_policy",
+                "6285021000"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6pitf%60quq%60fiiw%28ufmadh%7B%3F%3Ctowgdwvpd%60jhs.vgiggi%7F.3%3E%3E7c3c50%3F*w%60ut4%3C%2Buo7t0-1a2a050d5c3-0x234e"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "751"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "202"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "cd7b0338d3bfbcb4b5e2ad9f2d9d9158c"
+            },
+            {
+              "key": "Expires",
+              "value": "Wed, 23 Dec 2026 00:33:02 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 00:33:02 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=7365CB1380595F584D476D661C70D538~YAAQCxPVF98yt4SiAQAAZtZQoAJg+0kAU+oR/lTwMyBENmQ4gwDSw8kmDpNrDPWjVybYGGdmTa3QkfP35+JgOQ7lQycUzu3LcQgU8RvzVdFQKohIOOJ8EpRLl2qI8LrP2jE5s+gs3nifxi1PDbn4CLUFUYNnUb0rk6UpOLQ55ySjq6GUrOhgUWMF0iC5o4aL0crYnqD/QokYUGxnsSFFJ6f/y+oerJ29pW479ncY1M1WbR1ZYrC1RmkKslL2YI/rBw1+whLKpA==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Wed, 23 Dec 2026 01:54:16 GMT; Max-Age=4874; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Irsyad Test Fulfillment Policy\",\n  \"marketplaceId\": \"EBAY_US\",\n  \"categoryTypes\": [\n    {\n      \"name\": \"ALL_EXCLUDING_MOTORS_VEHICLES\",\n      \"default\": false\n    }\n  ],\n  \"handlingTime\": {\n    \"value\": 1,\n    \"unit\": \"DAY\"\n  },\n  \"shipToLocations\": {},\n  \"shippingOptions\": [\n    {\n      \"optionType\": \"DOMESTIC\",\n      \"costType\": \"FLAT_RATE\",\n      \"shippingServices\": [\n        {\n          \"sortOrder\": 1,\n          \"shippingCarrierCode\": \"USPS\",\n          \"shippingServiceCode\": \"USPSPriorityFlatRateBox\",\n          \"shippingCost\": {\n            \"value\": \"0.0\",\n            \"currency\": \"USD\"\n          },\n          \"additionalShippingCost\": {\n            \"value\": \"0.0\",\n            \"currency\": \"USD\"\n          },\n          \"freeShipping\": true,\n          \"buyerResponsibleForShipping\": false,\n          \"buyerResponsibleForPickup\": false\n        }\n      ],\n      \"shippingDiscountProfileId\": \"0\",\n      \"shippingPromotionOffered\": false\n    }\n  ],\n  \"globalShipping\": false,\n  \"pickupDropOff\": false,\n  \"freightShipping\": false,\n  \"fulfillmentPolicyId\": \"6285021000\"\n}"
+        }
+      ]
+    }
+  ]
+}
