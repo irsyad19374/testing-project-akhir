@@ -1,0 +1,248 @@
+{
+  "info": {
+    "_postman_id": "ac28ec2b-fa1b-49a5-bd38-d424dec316ef",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-ac28ec2b-fa1b-49a5-bd38-d424dec316ef?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "4. Pagination (Offset=5) - Positive Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is under 10000ms\", function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(10000);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "pm.test(\"Pagination values match the request\", function () {",
+              "  pm.expect(json.limit).to.eql(5);",
+              "  pm.expect(json.offset).to.eql(5);",
+              "});",
+              "",
+              "pm.test(\"Total is a number greater than offset\", function () {",
+              "  pm.expect(json.total).to.be.a(\"number\");",
+              "  pm.expect(json.total).to.be.above(json.offset);",
+              "});",
+              "",
+              "pm.test(\"itemSummaries is an array with at most limit items\", function () {",
+              "  pm.expect(json.itemSummaries).to.be.an(\"array\").that.is.not.empty;",
+              "  pm.expect(json.itemSummaries.length).to.be.at.most(json.limit);",
+              "});",
+              "",
+              "pm.test(\"Each item has required fields\", function () {",
+              "  json.itemSummaries.forEach(function (item) {",
+              "    pm.expect(item).to.have.property(\"itemId\");",
+              "    pm.expect(item).to.have.property(\"title\");",
+              "    pm.expect(item.price).to.have.property(\"value\");",
+              "    pm.expect(item.price).to.have.property(\"currency\");",
+              "  });",
+              "});",
+              "",
+              "pm.test(\"Navigation links reflect the offset\", function () {",
+              "  pm.expect(json.next).to.include(\"offset=10\");",
+              "  pm.expect(json.prev).to.include(\"offset=0\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#I^3#p^1#f^0#r^0#t^H4sIAAAAAAAA/+VYW2wUVRjubi9SsFYRqQqSdUqI0MzsXPY2E3Z1t6WwAXrbpWkbEeZyph12LsvMmW6XRG1qbORm0GiUIApGfTFgUmqICglKMOGFSwwxGASJGngw8RaFwAOe2S5lWwkgXeMm7svmnPOf/3zf9///OWcOOVhVvWh42fClGtc97l2D5KDb5aJmkNVVlQ33lbsfrSwjCwxcuwbnD1YMlV9cbPGamuY6gJU2dAt4BjRVt7hcZxizTZ0zeEuxOJ3XgMVBkUtEV67gaILk0qYBDdFQMU+8KYzRVIiVWJ+fYnyhIBUAqFe/7jNphDEJsJQfkDLFs4Egy1Bo3LJsENctyOsQzSfpAE7ROM0kSZrz+TiSIUKkrwfzdALTUgwdmRAkFsnB5XJzzQKst4bKWxYwIXKCReLR5kRrNN60pCW52FvgK5LXIQF5aFsTW42GBDydvGqDWy9j5ay5hC2KwLIwb2RshYlOueh1MHcBPye1KNIiKUpsMOSXBQr4iyJls2FqPLw1DqdHkXA5Z8oBHSoweztFkRrCOiDCfKsFuYg3eZy/dptXFVkBZhhbEot2R9vasEjMzCIKHQqeBBZU9N42PBHrwsVggOcFgFhJ/hAtSLQ/v9CYt7zMk1ZqNHRJcUSzPC0GjAGEGkzWhinQBhm16q1mVIYOokI7X17DIBvscYI6FkUb9ulOXIGGhPDkmrePwPhsCE1FsCEY9zB5ICdRGOPTaUXCJg/mcjGfPgNWGOuDMM15vZlMhsgwhGH2emmSpLxdK1ckxD6g8RiydWp9zF65/QRcyVERURkjew5m0wjLAMpVBEDvxSJ+xs+SwbzuE2FFJvf+raOAs3diRRSrQnwsxTIiA2SZCfgYMViMConkk9Tr4AACn8U13kwBmFZ5EeAiyjNbA6YicYxfppmQDHApwMq4j5VlXPBLaD0ZABIAQRDZ0P+pUO401RNANAEsSq4XLc9Tfmopr20QhKCq9nu7TSEe4Ne39yhi9/JoNtsP+rtbUmajnFgniOE7rYabkm9UFaRMEq1fDAGcWi+eCMsMCwJpSvQSopEGbYaqiNnSCjBjSm28CbMxO4vaCaCq6G9KVKPpdLw4O3bRSP7DzeLueBfvpPqPTqmbsrKcxC0tVs58Czng0wqBziGn1rOEaGheg0eXEKd7TQ71lHgr6P5aUqwRQYdtllCksYsnkaNLWP0iYQLLsE105yZanXtY0kgBHZ1q0DRUFZid1JTrWdNsyAsqKLXCLkKCK3yJHbkUuj2wLBPyMVPiJeYO1DWltiVNbSuuGHLNv0P+HYBXtdLibvG6JBgD/8JXg3fiG0akLPejhlxHySHXEbfLRTaSONVALqwqX1VRfi9mKRAQeTiEwsuEpfTq6BPdBEQKZNO8Yrpn1pk/RV+b02x//AUO93S9kSybXvCSsms1+fD4W0p1OTWj4GGFnHtjpJKqrauhAxRNMyTt85FMD1l/Y7SCml0x623POw90Ke6Q//59G4dXZqMPCSZN1owbuVyVZSjsZVuOj8y5PLrqpU+e6nn/8Y0/uH+90Hzy5NUaz1r8lbeOjG7x7Nlzrn3e7AhzaqS+jtu0iBT+2LFl9S+Xtr+59vtnI8Khz545TGx+8NqlYwsP9r2qLdw9+tWBb2Piey/WHqd7z22MXdPPdDSsh0uvtfRK54UPxVOvpw48duLM066Lw5//fnjazmPbdtaGq65UZRadmTl32gtl69p+bJh1/viqRsY7OlLfM3Kl/rlN8/fvPnHw5ct1H2WaqiMusu5T9sr5b7rNozsXzG0/9sFI929f7t383YKv3fTPlcqGs807arfNO73feLKyXZheTquZvXPsI9CFnb54dsn2C4eeeN6etffPrY8sf/dq577TK1LKWEj/AkeaOfnjEgAA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-EBAY-C-MARKETPLACE-ID",
+            "value": "EBAY_US"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy",
+            "browse",
+            "v1",
+            "item_summary",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "laptop"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            },
+            {
+              "key": "offset",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "4. Pagination (Offset=5) - Positive Test",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-EBAY-C-MARKETPLACE-ID",
+                "value": "EBAY_US"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buy",
+                "browse",
+                "v1",
+                "item_summary",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "laptop"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "offset",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6p%60gu%60mgwjfiiw%28ufmadh%7B%3F%3Ctfdtdkdvn%60jhs.vgiggi%7F.3%3Edece0a3d*w%60ut4%3C%2Botbvk-1a29fca1cb5-0x2367"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Vary",
+              "value": "accept-encoding"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "3309"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "c67beb1e98617e397120755a34470efc5"
+            },
+            {
+              "key": "Content-Length",
+              "value": "1280"
+            },
+            {
+              "key": "Expires",
+              "value": "Tue, 22 Dec 2026 22:05:55 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 22:05:55 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=82AD6E2CFC7F910CFFC3EB5E036252FB~YAAQBocsFzqBJ4GiAQAAeynKnwIDJxEb3hW7Q4BjH5aUbXzDD17YYCZWoqn8jSpFelx8Y0GVkDyYhD6NhUdoFl0HGHKYuz0mQQgKKJNG7caAxzec889Y8D9gxzxd7q7cmEaNz3iFuv0FSH6IFoJo/Dt2QlMvFzjmcSd9Y8zJ+NF0pOQzF7mUpi9FOsRS48ctKK/6Fv8oGKsHUNle3MtTRTFfKosyPEfBkCyA+sLWBU/M5Ctv/L2UncmL2UptXMG26wO6XhpgYw==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Tue, 22 Dec 2026 22:53:43 GMT; Max-Age=2868; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"href\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=5\",\n  \"total\": 24,\n  \"next\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=10\",\n  \"prev\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=0\",\n  \"limit\": 5,\n  \"offset\": 5,\n  \"itemSummaries\": [\n    {\n      \"itemId\": \"v1|110592001146|0\",\n      \"title\": \"HP 15-fc0500nr 15.6\\\" FHD Notebook, AMD Ryzen 3 7320U, 8GB RAM, 256GB SSD, Win11H\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"329.00\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592001146%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/HP-15-fc0500nr-15-6-FHD-Notebook-AMD-Ryzen-3-7320U-8GB-RAM-256GB-SSD-Win11H/110592001146?src=urllib&_skw=laptop&hash=item19bfcc047a:i:110592001146\",\n      \"itemLocation\": {\n        \"postalCode\": \"100**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592001146\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-01T06:06:19.000Z\",\n      \"itemCreationDate\": \"2026-12-01T06:06:19.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110591781962|0\",\n      \"title\": \"NEC UltraLite\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"499.00\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110591781962%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/NEC-UltraLite/110591781962?src=urllib&_skw=laptop&hash=item19bfc8ac4a:i:110591781962\",\n      \"itemLocation\": {\n        \"postalCode\": \"100**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110591781962\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-11-24T19:49:35.000Z\",\n      \"itemCreationDate\": \"2026-11-24T19:49:35.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592255397|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 create probe photohost-trading\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592255397%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\",\n        \"BEST_OFFER\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-create-probe-photohost-trading/110592255397?src=urllib&_skw=laptop&hash=item19bfcfe5a5:i:110592255397\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592255397\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-14T09:32:37.000Z\",\n      \"itemCreationDate\": \"2026-12-14T09:32:37.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592255396|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 create probe photohost\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592255396%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\",\n        \"BEST_OFFER\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-create-probe-photohost/110592255396?src=urllib&_skw=laptop&hash=item19bfcfe5a4:i:110592255396\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592255396\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-14T09:32:21.000Z\",\n      \"itemCreationDate\": \"2026-12-14T09:32:21.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592247619|410112085990\",\n      \"title\": \"Laptop Shoulder Bag Water-Resistant Nylon Briefcase Case for MacBook Air Pro\",\n      \"itemGroupHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=110592247619\",\n      \"leafCategoryIds\": [\n        \"31519\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"31519\",\n          \"categoryName\": \"Laptop Cases & Bags\"\n        },\n        {\n          \"categoryId\": \"31530\",\n          \"categoryName\": \"Laptop & Desktop Accessories\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"26.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemGroupType\": \"SELLER_DEFINED_VARIATIONS\",\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592247619%7C410112085990\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Laptop-Shoulder-Bag-Water-Resistant-Nylon-Briefcase-Case-for-MacBook-Air-Pro/110592247619?src=urllib&_skw=laptop&hash=item19bfcfc743:i:110592247619\",\n      \"itemLocation\": {\n        \"country\": \"CA\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592247619\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-12T07:56:54.000Z\",\n      \"itemCreationDate\": \"2026-12-12T07:56:54.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

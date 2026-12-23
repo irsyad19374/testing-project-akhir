@@ -1,0 +1,244 @@
+{
+  "info": {
+    "_postman_id": "e6241c10-058a-4806-84e2-e92256289d0d",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-e6241c10-058a-4806-84e2-e92256289d0d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "5. Invalid Category ID (category_ids=abc) - Negative Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is under 10000ms\", function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(10000);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "  pm.response.to.have.header(\"Content-Type\");",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "pm.test(\"Warning reports invalid category_ids\", function () {",
+              "  pm.expect(json.warnings).to.be.an(\"array\").that.is.not.empty;",
+              "  const w = json.warnings[0];",
+              "  pm.expect(w.errorId).to.eql(12009);",
+              "  pm.expect(w.message).to.include(\"category_ids\");",
+              "  pm.expect(w.parameters[0].value).to.eql(\"abc\");",
+              "});",
+              "",
+              "pm.test(\"Search still returns paginated results\", function () {",
+              "  pm.expect(json.limit).to.eql(5);",
+              "  pm.expect(json.offset).to.eql(0);",
+              "  pm.expect(json.total).to.be.a(\"number\");",
+              "  pm.expect(json.itemSummaries).to.be.an(\"array\").with.lengthOf.at.most(5);",
+              "});",
+              "",
+              "pm.test(\"Each item has required fields\", function () {",
+              "  json.itemSummaries.forEach(function (item) {",
+              "    pm.expect(item).to.have.property(\"itemId\");",
+              "    pm.expect(item).to.have.property(\"title\");",
+              "    pm.expect(item.price).to.have.property(\"value\");",
+              "    pm.expect(item.price).to.have.property(\"currency\");",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#I^3#p^1#f^0#r^0#t^H4sIAAAAAAAA/+VYW2wUVRjubi9SsFYRqQqSdUqI0MzsXPY2E3Z1t6WwAXrbpWkbEeZyph12LsvMmW6XRG1qbORm0GiUIApGfTFgUmqICglKMOGFSwwxGASJGngw8RaFwAOe2S5lWwkgXeMm7svmnPOf/3zf9///OWcOOVhVvWh42fClGtc97l2D5KDb5aJmkNVVlQ33lbsfrSwjCwxcuwbnD1YMlV9cbPGamuY6gJU2dAt4BjRVt7hcZxizTZ0zeEuxOJ3XgMVBkUtEV67gaILk0qYBDdFQMU+8KYzRVIiVWJ+fYnyhIBUAqFe/7jNphDEJsJQfkDLFs4Egy1Bo3LJsENctyOsQzSfpAE7ROM0kSZrz+TiSIUKkrwfzdALTUgwdmRAkFsnB5XJzzQKst4bKWxYwIXKCReLR5kRrNN60pCW52FvgK5LXIQF5aFsTW42GBDydvGqDWy9j5ay5hC2KwLIwb2RshYlOueh1MHcBPye1KNIiKUpsMOSXBQr4iyJls2FqPLw1DqdHkXA5Z8oBHSoweztFkRrCOiDCfKsFuYg3eZy/dptXFVkBZhhbEot2R9vasEjMzCIKHQqeBBZU9N42PBHrwsVggOcFgFhJ/hAtSLQ/v9CYt7zMk1ZqNHRJcUSzPC0GjAGEGkzWhinQBhm16q1mVIYOokI7X17DIBvscYI6FkUb9ulOXIGGhPDkmrePwPhsCE1FsCEY9zB5ICdRGOPTaUXCJg/mcjGfPgNWGOuDMM15vZlMhsgwhGH2emmSpLxdK1ckxD6g8RiydWp9zF65/QRcyVERURkjew5m0wjLAMpVBEDvxSJ+xs+SwbzuE2FFJvf+raOAs3diRRSrQnwsxTIiA2SZCfgYMViMConkk9Tr4AACn8U13kwBmFZ5EeAiyjNbA6YicYxfppmQDHApwMq4j5VlXPBLaD0ZABIAQRDZ0P+pUO401RNANAEsSq4XLc9Tfmopr20QhKCq9nu7TSEe4Ne39yhi9/JoNtsP+rtbUmajnFgniOE7rYabkm9UFaRMEq1fDAGcWi+eCMsMCwJpSvQSopEGbYaqiNnSCjBjSm28CbMxO4vaCaCq6G9KVKPpdLw4O3bRSP7DzeLueBfvpPqPTqmbsrKcxC0tVs58Czng0wqBziGn1rOEaGheg0eXEKd7TQ71lHgr6P5aUqwRQYdtllCksYsnkaNLWP0iYQLLsE105yZanXtY0kgBHZ1q0DRUFZid1JTrWdNsyAsqKLXCLkKCK3yJHbkUuj2wLBPyMVPiJeYO1DWltiVNbSuuGHLNv0P+HYBXtdLibvG6JBgD/8JXg3fiG0akLPejhlxHySHXEbfLRTaSONVALqwqX1VRfi9mKRAQeTiEwsuEpfTq6BPdBEQKZNO8Yrpn1pk/RV+b02x//AUO93S9kSybXvCSsms1+fD4W0p1OTWj4GGFnHtjpJKqrauhAxRNMyTt85FMD1l/Y7SCml0x623POw90Ke6Q//59G4dXZqMPCSZN1owbuVyVZSjsZVuOj8y5PLrqpU+e6nn/8Y0/uH+90Hzy5NUaz1r8lbeOjG7x7Nlzrn3e7AhzaqS+jtu0iBT+2LFl9S+Xtr+59vtnI8Khz545TGx+8NqlYwsP9r2qLdw9+tWBb2Piey/WHqd7z22MXdPPdDSsh0uvtfRK54UPxVOvpw48duLM066Lw5//fnjazmPbdtaGq65UZRadmTl32gtl69p+bJh1/viqRsY7OlLfM3Kl/rlN8/fvPnHw5ct1H2WaqiMusu5T9sr5b7rNozsXzG0/9sFI929f7t383YKv3fTPlcqGs807arfNO73feLKyXZheTquZvXPsI9CFnb54dsn2C4eeeN6etffPrY8sf/dq577TK1LKWEj/AkeaOfnjEgAA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-EBAY-C-MARKETPLACE-ID",
+            "value": "EBAY_US"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&category_ids=abc&limit=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy",
+            "browse",
+            "v1",
+            "item_summary",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "laptop"
+            },
+            {
+              "key": "category_ids",
+              "value": "abc"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "5. Invalid Category ID (category_ids=abc) - Negative Test",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-EBAY-C-MARKETPLACE-ID",
+                "value": "EBAY_US"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&category_ids=abc&limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buy",
+                "browse",
+                "v1",
+                "item_summary",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "laptop"
+                },
+                {
+                  "key": "category_ids",
+                  "value": "abc"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6p%60gu%60mgwjfiiw%28ufmadh%7B%3F%3Ctfdtdkdvn%60jhs.vgiggi%7F.3%3Edece0a3d*w%60ut4%3C%2Bpu%7D%3Fm-1a29fccdcde-0x233d"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Vary",
+              "value": "accept-encoding"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "3699"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "c76f27594be9249e7e5a08644d3ed29cd"
+            },
+            {
+              "key": "Content-Length",
+              "value": "1377"
+            },
+            {
+              "key": "Expires",
+              "value": "Tue, 22 Dec 2026 22:08:56 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 22:08:56 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=82AD6E2CFC7F910CFFC3EB5E036252FB~YAAQyUA2F17qS4miAQAAp+vMnwI4JIz8fTrjbZMu0J27YC3AtpF+pzUEpEPsuVAUgpu5HgqnIpiY6E9PpB2klHEgDnZmU72e+jfXAVXjeE9A9UuhB9eTthogTTrpjoKdk41oePw+CwhQAo2ndIAxfiPbBnAKUHTg9cxTgrMz90HTJQwdJ18lGdNrl0DpwWHTipY4zhhWpx1y8kDKUg12DBzqNKCIOkoPbuQv2sBr0NkWvE48dvDbwlUy4nJDPX3NMMgtXGvkQQ==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Tue, 22 Dec 2026 22:53:43 GMT; Max-Age=2687; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"warnings\": [\n    {\n      \"errorId\": 12009,\n      \"domain\": \"API_BROWSE\",\n      \"category\": \"REQUEST\",\n      \"message\": \"The 'category_ids' query parameter is invalid.\",\n      \"parameters\": [\n        {\n          \"name\": \"categoryId\",\n          \"value\": \"abc\"\n        }\n      ]\n    }\n  ],\n  \"href\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=0\",\n  \"total\": 24,\n  \"next\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&offset=5\",\n  \"limit\": 5,\n  \"offset\": 0,\n  \"itemSummaries\": [\n    {\n      \"itemId\": \"v1|110592001040|0\",\n      \"title\": \"Dell Latitude 7430 14\\\" FHD Notebook, Intel i5-1245U, 16GB RAM, 256GB SSD, Win11P\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"329.00\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592001040%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Dell-Latitude-7430-14-FHD-Notebook-Intel-i5-1245U-16GB-RAM-256GB-SSD-Win11P/110592001040?src=urllib&_skw=laptop&hash=item19bfcc0410:i:110592001040\",\n      \"itemLocation\": {\n        \"postalCode\": \"100**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592001040\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-01T05:39:11.000Z\",\n      \"itemCreationDate\": \"2026-12-01T05:39:11.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592245148|0\",\n      \"title\": \"Test Laptop Computer - Sandbox Listing\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"299.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592245148%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Test-Laptop-Computer-Sandbox-Listing/110592245148?src=urllib&_skw=laptop&hash=item19bfcfbd9c:i:110592245148\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592245148\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-11T16:47:28.000Z\",\n      \"itemCreationDate\": \"2026-12-11T16:47:28.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110591918874|410112010825\",\n      \"title\": \"Canvas Laptop Backpack 15 in Water Resistant Daypack\",\n      \"itemGroupHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=110591918874\",\n      \"leafCategoryIds\": [\n        \"31519\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"31519\",\n          \"categoryName\": \"Laptop Cases & Bags\"\n        },\n        {\n          \"categoryId\": \"31530\",\n          \"categoryName\": \"Laptop & Desktop Accessories\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"79.95\",\n        \"currency\": \"USD\"\n      },\n      \"itemGroupType\": \"SELLER_DEFINED_VARIATIONS\",\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110591918874%7C410112010825\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Canvas-Laptop-Backpack-15-in-Water-Resistant-Daypack/110591918874?src=urllib&_skw=laptop&hash=item19bfcac31a:i:110591918874\",\n      \"itemLocation\": {\n        \"postalCode\": \"981**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110591918874\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-11-25T09:49:39.000Z\",\n      \"itemCreationDate\": \"2026-11-25T09:49:39.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110591918729|410112013198\",\n      \"title\": \"Canvas Laptop Backpack 15 in Water Resistant Daypack\",\n      \"itemGroupHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=110591918729\",\n      \"leafCategoryIds\": [\n        \"31519\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"31519\",\n          \"categoryName\": \"Laptop Cases & Bags\"\n        },\n        {\n          \"categoryId\": \"31530\",\n          \"categoryName\": \"Laptop & Desktop Accessories\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"79.95\",\n        \"currency\": \"USD\"\n      },\n      \"itemGroupType\": \"SELLER_DEFINED_VARIATIONS\",\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110591918729%7C410112013198\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Canvas-Laptop-Backpack-15-in-Water-Resistant-Daypack/110591918729?src=urllib&_skw=laptop&hash=item19bfcac289:i:110591918729\",\n      \"itemLocation\": {\n        \"postalCode\": \"981**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110591918729\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-11-25T09:18:12.000Z\",\n      \"itemCreationDate\": \"2026-11-25T09:18:12.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592001049|0\",\n      \"title\": \"HP OmniBook 5 Flip 14-fp0013dx 14\\\" WUXGA Convertible Notebook, Intel Core 5 120U\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"479.00\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592001049%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/HP-OmniBook-5-Flip-14-fp0013dx-14-WUXGA-Convertible-Notebook-Intel-Core-5-120U/110592001049?src=urllib&_skw=laptop&hash=item19bfcc0419:i:110592001049\",\n      \"itemLocation\": {\n        \"postalCode\": \"100**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592001049\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-01T05:51:36.000Z\",\n      \"itemCreationDate\": \"2026-12-01T05:51:36.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

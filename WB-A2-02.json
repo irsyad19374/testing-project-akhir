@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "a7fa9c8e-4b36-4972-ab2f-79fbb2741856",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60803236",
+    "_collection_link": "https://go.postman.co/collection/60803236-a7fa9c8e-4b36-4972-ab2f-79fbb2741856?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "2. Price Filter (USD) - Positive Test",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "v^1.1#i^1#I^3#p^1#f^0#r^0#t^H4sIAAAAAAAA/+VYa2wURRzv9QGpUCGggoXEc6kabXZvd+/VW+iRa4/K8eiVXim0ojC7O1uW7oudubaHJpQ21hLAD77FmJQYMKHwQUWRgBBMfCtJ/QAoMdFQH4RHCIkag0Znr0e5VgJIz9jE3Q+bmfnPf36/3/z/M7PDdk4ofqhnYc+vJa6J+X2dbGe+y8VNYosnFJXfXpBfWpTHZhm4+jrLOgu7Cn6ah4CuWUI9RJZpIOju0DUDCenKSippG4IJkIoEA+gQCVgSEpGlSwSeYQXLNrEpmRrljkUrqZDC8t5AyAcA9Af9EiC1xhWfDSZpF0VFDsCAVCFBHyd5STtCSRgzEAYGrqR4lg/QHE/zfAPPCn6v4A0yAdbbTLkboY1U0yAmDEuF03CFdF87C+v1oQKEoI2JEyoci9Qk4pFYdEFtwzxPlq9wRocEBjiJRpaqTRm6G4GWhNcfBqWthURSkiBClCc8NMJIp0LkCphbgJ+W2stLrI9TxGCFzyfzfG6krDFtHeDr43BqVJlW0qYCNLCKUzdSlKghroMSzpRqiYtY1O18liWBpioqtCupBVWRpkhdHRWuslOEQr1KN0CEVaOljk5UraSlYAAAERJWsr+CF2XenxloyFtG5lEjVZuGrDqiIXetiasgQQ1Ha+PL0oYYxY24HVGwgyjbjs9o6A8Fmp1JHZrFJF5rOPMKdSKEO1288QwM98bYVsUkhsMeRjekJaqkgGWpMjW6MR2LmfDpQJXUWowtweNpb29n2r2Mabd4eJblPCuXLklIa6FOkrFDd3J9yF69cQdaTVORIOmJVAGnLIKlg8QqAWC0UGG/1x9igxndR8IKj679W0UWZ8/IjMhZhnhZWZZDMicrHAAhMRcZEs4EqcfBAUWQonVgt0JsaUCCtETiLKlDW5UFr1/hvRUKpOVASKF9IUWhRb9MxlMgZCEURSlU8X9KlJsN9QSUbIhzEus5i/NWP/cw0DeIYlDT2jxNthgLgPXLmlWpaXEklWqDbU21rXa1klgnSpU3mw3XJF+tqUSZBjJ+LgRwcj13Iiw0EYbymOglJNOCdaamSqnxNcFeW64DNk5VJVOknICaRj5johqxrFhuVuyckfyHi8Wt8c7dTvUf7VLXZIWcwB1frJz+iDgAlsqQfcjJ9RQjmbrHBOQQ4lSvTqMeE2+VnF/HFWtC0GGbYlR56ODJpOkyqE1ibIjMpE3O3EzcOYc1mK3QILsatk1Ng3YjN+Z81vUkBqIGx1ti5yDAVTDOtlwuGCIvX8GNjZeU3lBXj7claWxLcWGXq+wm+ddDoOnjizsChiyaHf/CX4Nn5B1GOC/9cF2uT9gu1wf5LhdbzdJcOfvghILlhQWTKaRiyGTgMCpQGKS2GOQX3YZMK0xZQLXzp82wz0Wem1WTfPt9Gu9d+WJD3m1ZNyl9j7Izh+9Sigu4SVkXK+zsqy1F3JQZJXyA48nD+r3eYDM752prIXdX4R3zDzfWH+nbe2B3T9MrCz5fceKZj3v72ZJhI5erKI9Me15tePusH/f375qM9nXtuu/++sEXBqJb9kxk+nat2vhkV/nmbVUHZ1+GYbwqcjS0ZpU1uGPwqUgU0luWltt/TC8q+7n3UDzU29Fd+um+wxvmurq39r5hbe82f6jZ0Tf5QvSj88feDF2YMxXvlJ//6tKm7k3g2IC+eNmZexdx9+z4xTyVX/74q1+fLR7cPHd/WenBz058KA3UlK6PzV/te2Kg5IspG+/u3yYFjjZt+e38e9/4So9MLTv0+5qXvi2yT5964Fz/0xdT3737yKU1r7N733n54qZFNWeOx49vPElHVsw7OPPkzpbo7OXHo3+a+W8d/d5Qkrub49PbfD0Hik4Pvrbn8rSzxV8+FrnzWTcemtK/AJCqJJrjEgAA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-EBAY-C-MARKETPLACE-ID",
+            "value": "EBAY_US"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&filter=price:[10..50],priceCurrency:USD&limit=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "buy",
+            "browse",
+            "v1",
+            "item_summary",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "laptop"
+            },
+            {
+              "key": "filter",
+              "value": "price:[10..50],priceCurrency:USD"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "2. Price Filter (USD) - Positive Test",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-EBAY-C-MARKETPLACE-ID",
+                "value": "EBAY_US"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/buy/browse/v1/item_summary/search?q=laptop&filter=price:[10..50],priceCurrency:USD&limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buy",
+                "browse",
+                "v1",
+                "item_summary",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "laptop"
+                },
+                {
+                  "key": "filter",
+                  "value": "price:[10..50],priceCurrency:USD"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "rlogid",
+              "value": "t6p%60gu%60mgwjfiiw%28ufmadh%7B%3F%3Ctfdtdkdvn%60jhs.vgiggi%7F.3%3Edece0a3d*w%60ut4%3C%2Botbvk-1a29fc2fb27-0x2356"
+            },
+            {
+              "key": "x-ebay-client-tls-version",
+              "value": "TLSv1.2"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "Vary",
+              "value": "accept-encoding"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "4348"
+            },
+            {
+              "key": "Server",
+              "value": "ebay-proxy-server"
+            },
+            {
+              "key": "x-ebay-pop-id",
+              "value": "UFES2-LVSAZ01-apisandbox"
+            },
+            {
+              "key": "x-traffic-request-id",
+              "value": "c32624b950639d9703fe44dc645a868a0"
+            },
+            {
+              "key": "Content-Length",
+              "value": "1186"
+            },
+            {
+              "key": "Expires",
+              "value": "Tue, 22 Dec 2026 21:58:09 GMT"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=0, no-cache, no-store"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 22 Dec 2026 21:58:09 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-CDN",
+              "value": "Akamai"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "bm_sv=82AD6E2CFC7F910CFFC3EB5E036252FB~YAAQEYcsF1jy4naiAQAASwzDnwKOzEKs+XO3DrnBiSSYAeB68p58U/V+6dusystlqHNdfh1mEnaQ6HWYs0TyrRCfzyp7wjoBBCtmA+wKMBhjjYaE48XPYTDf6Whn9zVPalep9lhcmi6RB0bKxcWTWb7p8Rd6QK7shSb7xtVI9YlMiE/QRRYNwzBgNmHiqWyG3VjSopu8oEQhYbp53nCHpX4fjG2b+LjOVWjQJedBA3DT65pILHb+8S2LTlRkvnADWDgx+D2MCQ==~1; Domain=.sandbox.ebay.com; Path=/; Expires=Tue, 22 Dec 2026 22:53:43 GMT; Max-Age=3334; Secure"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"href\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&filter=price%3A%5B10..50%5D%2CpriceCurrency%3AUSD&offset=0\",\n  \"total\": 11,\n  \"next\": \"https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=laptop&limit=5&filter=price%3A%5B10..50%5D%2CpriceCurrency%3AUSD&offset=5\",\n  \"limit\": 5,\n  \"offset\": 0,\n  \"itemSummaries\": [\n    {\n      \"itemId\": \"v1|110592255397|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 create probe photohost-trading\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592255397%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\",\n        \"BEST_OFFER\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-create-probe-photohost-trading/110592255397?src=urllib&_skw=laptop&hash=item19bfcfe5a5:i:110592255397\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592255397\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-14T09:32:37.000Z\",\n      \"itemCreationDate\": \"2026-12-14T09:32:37.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592255396|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 create probe photohost\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592255396%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\",\n        \"BEST_OFFER\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-create-probe-photohost/110592255396?src=urllib&_skw=laptop&hash=item19bfcfe5a4:i:110592255396\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592255396\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-14T09:32:21.000Z\",\n      \"itemCreationDate\": \"2026-12-14T09:32:21.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592247619|410112085990\",\n      \"title\": \"Laptop Shoulder Bag Water-Resistant Nylon Briefcase Case for MacBook Air Pro\",\n      \"itemGroupHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=110592247619\",\n      \"leafCategoryIds\": [\n        \"31519\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"31519\",\n          \"categoryName\": \"Laptop Cases & Bags\"\n        },\n        {\n          \"categoryId\": \"31530\",\n          \"categoryName\": \"Laptop & Desktop Accessories\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"26.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemGroupType\": \"SELLER_DEFINED_VARIATIONS\",\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592247619%7C410112085990\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/Laptop-Shoulder-Bag-Water-Resistant-Nylon-Briefcase-Case-for-MacBook-Air-Pro/110592247619?src=urllib&_skw=laptop&hash=item19bfcfc743:i:110592247619\",\n      \"itemLocation\": {\n        \"country\": \"CA\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592247619\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-12T07:56:54.000Z\",\n      \"itemCreationDate\": \"2026-12-12T07:56:54.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592087116|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 quantity probe batch3\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592087116%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-quantity-probe-batch3/110592087116?src=urllib&_skw=laptop&hash=item19bfcd544c:i:110592087116\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592087116\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-09T12:13:56.000Z\",\n      \"itemCreationDate\": \"2026-12-09T12:13:56.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    },\n    {\n      \"itemId\": \"v1|110592087106|0\",\n      \"title\": \"[ALEX TESTING] TRC-2622 quantity probe basic\",\n      \"leafCategoryIds\": [\n        \"177\"\n      ],\n      \"categories\": [\n        {\n          \"categoryId\": \"177\",\n          \"categoryName\": \"PC Laptops & Netbooks\"\n        },\n        {\n          \"categoryId\": \"58058\",\n          \"categoryName\": \"Computers/Tablets & Networking\"\n        },\n        {\n          \"categoryId\": \"175672\",\n          \"categoryName\": \"Laptops & Netbooks\"\n        }\n      ],\n      \"price\": {\n        \"value\": \"19.99\",\n        \"currency\": \"USD\"\n      },\n      \"itemHref\": \"https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110592087106%7C0\",\n      \"seller\": {\n        \"feedbackScore\": 500\n      },\n      \"condition\": \"New\",\n      \"conditionId\": \"1000\",\n      \"shippingOptions\": [\n        {\n          \"shippingCostType\": \"FIXED\",\n          \"shippingCost\": {\n            \"value\": \"0.00\",\n            \"currency\": \"USD\"\n          }\n        }\n      ],\n      \"buyingOptions\": [\n        \"FIXED_PRICE\"\n      ],\n      \"itemWebUrl\": \"https://sandbox.ebay.com/itm/ALEX-TESTING-TRC-2622-quantity-probe-basic/110592087106?src=urllib&_skw=laptop&hash=item19bfcd5442:i:110592087106\",\n      \"itemLocation\": {\n        \"postalCode\": \"951**\",\n        \"country\": \"US\"\n      },\n      \"adultOnly\": false,\n      \"legacyItemId\": \"110592087106\",\n      \"availableCoupons\": false,\n      \"itemOriginDate\": \"2026-12-09T12:10:18.000Z\",\n      \"itemCreationDate\": \"2026-12-09T12:10:18.000Z\",\n      \"topRatedBuyingExperience\": false,\n      \"priorityListing\": false,\n      \"listingMarketplaceId\": \"EBAY_US\"\n    }\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}
